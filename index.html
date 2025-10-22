@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Cupom da Vez</title>
+    <style>
+        /* Estilos CSS (Mantidos do exemplo anterior) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Paleta de Cores */
+        :root {
+            --cor-fundo: #0a0a0a;
+            --cor-primaria: #ffc107; /* Amarelo Vibrante */
+            --cor-secundaria: #1f1f1f;
+            --cor-texto-claro: #f0f0f0;
+            --cor-placeholder: #555;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--cor-texto-claro);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            background-color: var(--cor-secundaria);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border-top: 5px solid var(--cor-primaria);
+        }
+
+        .logo {
+            font-size: 2.5em;
+            color: var(--cor-primaria);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header h1 {
+            color: var(--cor-primaria);
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 1em;
+            color: var(--cor-texto-claro);
+            margin-bottom: 30px;
+        }
+
+        /* Estilos do Formulário e Inputs */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--cor-texto-claro);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--cor-fundo);
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: var(--cor-texto-claro);
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--cor-primaria);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.5);
+        }
+
+        .form-group input::placeholder {
+            color: var(--cor-placeholder);
+        }
+
+        /* Estilos do Botão de Acesso */
+        .btn-acesso {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--cor-primaria);
+            color: var(--cor-secundaria);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s, opacity 0.3s;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-acesso:not(:disabled):hover {
+            background-color: #ffd740;
+            transform: translateY(-2px);
+        }
+
+        .btn-acesso:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Estilos do Spinner de Carregamento */
+        .loading .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--cor-secundaria);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading .button-text {
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s;
+        }
+
+        .btn-acesso.loading {
+            background-color: var(--cor-primaria);
+        }
+        
+        .link-recuperar {
+            display: block;
+            margin-top: 15px;
+            color: var(--cor-primaria);
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+        
+        .link-recuperar:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">CUPOM DA VEZ</div>
+
+        <div class="header">
+            <h1>ACESSO À PLATAFORMA</h1>
+            <p>Faça login para continuar</p>
+        </div>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="********" required>
+            </div>
+
+            <button type="submit" id="btnAcesso" class="btn-acesso">
+                <span class="button-text">Acessar Minha Conta</span>
+            </button>
+        </form>
+        
+        <a href="#" class="link-recuperar">Esqueceu sua senha?</a>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            // Previne a submissão padrão do formulário
+            event.preventDefault();
+
+            const emailInput = document.getElementById('email');
+            const userEmail = emailInput.value;
+            const button = document.getElementById('btnAcesso');
+            const targetUrl = 'https://siteoficial-url.github.io/SAQUE-PENDENTE/';
+            
+            // --- NOVA INTELIGÊNCIA: SALVAR O EMAIL LOCALMENTE ---
+            // 1. Verifica se o email é válido antes de salvar (simples)
+            if (userEmail && userEmail.includes('@')) {
+                // Salva o email no armazenamento local do navegador
+                // A chave é 'cupomdavaz_last_email' e o valor é o email digitado
+                localStorage.setItem('cupomdavaz_last_email', userEmail);
+                console.log('Email salvo localmente:', userEmail); // Apenas para debug
+            }
+            // ----------------------------------------------------
+
+            // 2. Inicia o estado de carregamento e delay
+            button.disabled = true;
+            button.classList.add('loading');
+            button.innerHTML = '<span class="button-text">Carregando...</span><div class="spinner"></div>';
+
+            // 3. Define o delay de 5 segundos (5000 milissegundos)
+            setTimeout(() => {
+                // 4. Após o delay, redireciona para a nova página
+                window.location.href = targetUrl;
+            }, 5000); // 5 segundos
+        }
+        
+        // Opcional: Função para carregar o último email digitado ao abrir a página
+        window.onload = function() {
+            const lastEmail = localStorage.getItem('cupomdavaz_last_email');
+            if (lastEmail) {
+                document.getElementById('email').value = lastEmail;
+            }
+        }
+    </script>
+
+</body>
+</html>
